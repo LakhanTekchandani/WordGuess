@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Word Guess</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated gradient background container (common for loading/login/game) -->
+  <div id="bgGradient" class="bg-gradient" aria-hidden="true"></div>
+
+  <!-- Loading screen -->
+  <div id="loadingScreen" class="overlay loading">
+    <div class="loader-card">
+      <div class="loader-logo" aria-hidden="true"></div>
+      <h2>Loading</h2>
+      <div class="loader-bar">
+        <div class="loader-fill"></div>
+      </div>
+      <p class="muted" id="h3">Preparing your premium experience…</p>
+    </div>
+  </div>
+
+  <!-- Login / Welcome Overlay -->
+  <div id="loginOverlay" class="overlay hidden" aria-modal="true" role="dialog" aria-labelledby="loginTitle">
+    <div  class="card login-card" role="document">
+      <h2 id="loginTitle">Welcome to Word Guess</h2>
+      <p class="muted" id="h1">Sign in to start. Just choose a username and password (kept local only).</p>
+      <form id="loginForm" autocomplete="off" novalidate>
+        <label>
+          <span>Username</span>
+          <input id="username" name="username" type="text" required inputmode="text" />
+        </label>
+        <label>
+          <span>Password</span>
+          <input id="password" name="password" type="password" required />
+        </label>
+        <div class="login-actions">
+          <button type="submit" class="btn primary">Sign in</button>
+          <button id="guestBtn" type="button" class="btn">Play as Guest</button>
+        </div>
+        <p id="loginError" class="error" aria-live="polite"></p>
+      </form>
+      <small class="muted" id="h2">Your login stays on this device only (localStorage) — no servers.</small>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <main id="app" class="app hidden" aria-live="polite">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Word Guess</h1>
+        <small class="muted" id="h">Classy Paper Edition</small>
+      </div>
+
+      <div class="user-info" id="userInfo" aria-live="polite">
+        <span id="greeting">Hello</span>
+        <button id="logoutBtn" class="btn tiny">Logout</button>
+      </div>
+    </header>
+
+    <section class="game-area">
+      <aside class="panel left-panel">
+        <div class="card info-card">
+          <h3>Game Info</h3>
+          <p class="muted">Guess the hidden word by selecting letters. Use hint to reveal one letter (costs 1 attempt).</p>
+          <ul class="stats">
+            <li>Attempts left: <strong id="attemptsLeft">8</strong></li>
+            <li>Wrong guesses: <strong id="wrongCount">0</strong></li>
+            <li>Progress: <strong id="progressPercent">0%</strong></li>
+          </ul>
+
+          <div class="progress-wrap">
+            <div class="progress-bg"><div id="progressBar" class="progress-fill" style="width:0%"></div></div>
+          </div>
+
+          <div class="hint-row">
+            <button id="hintBtn" class="btn secondary">Hint</button>
+            <button id="newGameBtn" class="btn">New Word</button>
+          </div>
+
+          <div class="wrong-list">
+            <h4>Wrong Letters</h4>
+            <div id="wrongLetters" class="chips" aria-live="polite"></div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="panel center-panel">
+        <div class="card word-card">
+          <h2 id="wordTitle">Guess the word</h2>
+          <div id="wordDisplay" class="word-display" aria-label="Hidden word"></div>
+          <p id="message" class="message muted" aria-live="polite"></p>
+        </div>
+
+        <div class="card keyboard-card">
+          <div id="keyboard" class="keyboard" aria-hidden="false"></div>
+        </div>
+      </section>
+
+      <aside class="panel right-panel">
+        <div class="card rules-card">
+          <h3>Rules</h3>
+          <ol>
+            <li>Guess letters to reveal the hidden word.</li>
+            <li>Each incorrect letter reduces attempts.</li>
+            <li>Use Hint to reveal a letter — costs 1 attempt.</li>
+            <li>Win by revealing all letters before attempts run out.</li>
+          </ol>
+          <div class="card small">
+            <h4>Options</h4>
+            <label class="small-label"><input id="uppercaseToggle" type="checkbox" /> Uppercase display</label>
+            <label class="small-label"><input id="showKeyboardToggle" type="checkbox" checked /> On-screen keyboard</label>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="footer">
+      <small class="muted">Designed with ❤️ — Paper card UI. Words are client-side random list.</small>
+    </footer>
+  </main>
+
+  <!-- Win / Lose Modal -->
+  <div id="resultModal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="card result-card">
+      <h2 id="resultTitle">Result</h2>
+      <p id="resultText" class="muted"></p>
+      <div class="result-actions">
+        <button id="playAgainBtn" class="btn primary">Play Again</button>
+        <button id="closeResultBtn" class="btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
